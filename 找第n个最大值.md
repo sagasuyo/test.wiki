@@ -95,3 +95,27 @@ limit 1,1),null
 链接：https://leetcode-cn.com/problems/second-highest-salary/solution/tu-jie-sqlmian-shi-ti-ru-he-cha-zhao-di-ngao-de-sh/
 来源：力扣（LeetCode）
 著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。
+
+wrong:
+select salary 
+from (
+SELECT distinct salary from employee
+order by salary desc
+limit 1 offset 1)
+as SecondHighestSalary 
+
+answer:
+SELECT
+    (SELECT DISTINCT
+            Salary
+        FROM
+            Employee
+        ORDER BY Salary DESC
+        LIMIT 1 OFFSET 1) AS SecondHighestSalary
+;
+answer2:
+select ifnull(
+(SELECT distinct salary from employee
+order by salary desc
+limit 1 offset 1),null)
+as SecondHighestSalary 
